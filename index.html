@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دراسة جدوى للحراسات الأمنية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .author {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .nav-menu {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .nav-menu h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .nav-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #2a5298;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e9ecef;
+            display: block;
+        }
+
+        .nav-links a:hover {
+            background: #2a5298;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #2a5298;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #1e3c72;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        .section h4 {
+            color: #2a5298;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .section ul, .section ol {
+            margin: 15px 0;
+            padding-right: 25px;
+            text-align: right;
+        }
+
+        .section ul li, .section ol li {
+            margin: 8px 0;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .section ul {
+            list-style-type: disc;
+            list-style-position: outside;
+        }
+
+        .section ol {
+            list-style-type: decimal;
+            list-style-position: outside;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #28a745;
+        }
+
+        .problem-section {
+            border-left: 5px solid #dc3545;
+        }
+
+        .solution-section {
+            border-left: 5px solid #28a745;
+        }
+
+        .structure-section {
+            border-left: 5px solid #ffc107;
+        }
+
+        .conclusion-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-left: 5px solid #fff;
+        }
+
+        .conclusion-section h2,
+        .conclusion-section h3 {
+            color: white;
+        }
+
+        .conclusion-section p {
+            color: white;
+        }
+
+        .conclusion-section .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            border-left: 4px solid #2a5298;
+        }
+
+        .conclusion-section .highlight h3 {
+            color: #2a5298;
+        }
+
+        .conclusion-section .highlight ul li {
+            color: #333;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #2a5298;
+            position: relative;
+        }
+
+        .verse {
+            text-align: center;
+            font-style: italic;
+            color: #2a5298;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e9ecef;
+            font-size: 1.1em;
+        }
+
+        .org-chart {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .position {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .position-title {
+            font-weight: bold;
+            color: #2a5298;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #2a5298;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #1e3c72;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 82, 152, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 15px;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://i.imgur.com/l8OCGtz.jpg" alt="شعار الحراسات الأمنية" style="max-height: 80px; width: auto; margin-bottom: 10px;">
+            </div>
+            <h1>دراسة جدوى للحراسات الأمنية</h1>
+            <p class="subtitle">من واقع الحراسات الأمنية سلبياتها وطرق تلافيها وكيفية تطوير العمل الإداري والميداني</p>
+        </header>
+
+        <nav class="nav-menu">
+            <h3>فهرس المحتويات</h3>
+            <div class="nav-links">
+                <a href="#introduction">المقدمة</a>
+                <a href="#problems">المشاكل والسلبيات</a>
+                <a href="#solutions">الحلول والتوصيات</a>
+                <a href="#structure">الهيكلة التنظيمية</a>
+                <a href="#conclusion">الخاتمة</a>
+            </div>
+        </nav>
+
+        <section id="introduction" class="section intro-section">
+            <h2>المقدمة</h2>
+            
+            <div class="verse">
+                <p><strong>بسم الله الرحمن الرحيم</strong></p>
+                <p>"وقل اعملوا فسيرى الله عملكم ورسوله والمؤمنون وستردون إلى عالم الغيب والشهادة فينبئكم بما كنتم تعملون"</p>
+                <p><em>صدق الله العظيم - سورة التوبة آية (105)</em></p>
+            </div>
+
+            <p>إن الحمد لله رب العالمين والصلاة والسلام على خير البرية سيد ولد آدم عبده ورسوله محمد بن عبد الله صلى الله عليه وسلم.</p>
+
+            <p>في هذه المقدمة حاولت جاهداً أن أقتصر فيها بقدر الإمكان عن ما شاهدته بأم عيني من خلال معايشتي وممارستي مع هذه الأحداث ومعطياتها وما خالجها من أمور سلبية كانت ذات أثر بالغ على المجتمع وعلى فئة معينة من هذا المجتمع.</p>
+
+            <div class="highlight">
+                <h3>أهداف الدراسة:</h3>
+                <ul>
+                    <li>تحليل الواقع الحالي لشركات الحراسات الأمنية</li>
+                    <li>تحديد المشاكل والسلبيات الموجودة</li>
+                    <li>وضع حلول عملية لتطوير القطاع</li>
+                    <li>تقديم نموذج للهيكلة التنظيمية المثلى</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="problems" class="section problem-section">
+            <h2>المشاكل والسلبيات الرئيسية</h2>
+
+            <h3>أولاً: الأنظمة واللوائح</h3>
+            <p>تفتقد شركات الحراسات الأمنية للأنظمة واللوائح التي تتوافق مع جهات الاختصاص حتى تكون في منأى عن المساءلة مع جهات الاختصاص أو الشكاوى المقدمة ضدها.</p>
+
+            <h3>ثانياً: الهيكلة التنظيمية</h3>
+            <p>كثير من شركات الحراسات الأمنية تفتقد للهيكلة التنظيمية الصحيحة والكوادر المؤهلة التي تقوم عليها منهجية الشركة وسياستها الإجرائية الإدارية والميدانية.</p>
+
+            <h3>ثالثاً: الرواتب وتأخيراتها على الموظفين</h3>
+            <p>ما تعيشه أو ما تتعايش معه بعض شركات الحراسات الأمنية إن لم تكن الأغلبية يكون على المستخلص المالي مع المنشآت مما يسبب تأخير الرواتب على كوادرها الإدارية والميدانية لشهور متتالية.</p>
+
+            <h3>رابعاً: التنافسية</h3>
+            <p>بحكم معرفتي ودرايتي بشركات الحراسات الأمنية وكيفية وطرق التنافس فيما بينهم من حيث تقديم العروض من خلال تقديم بروفايلات تعتمد على الفوتوشوب للكوادر والآليات والأجهزة دون تقديم عرض واقعي.</p>
+        </section>
+
+        <section id="solutions" class="section solution-section">
+            <h2>الحلول والتوصيات</h2>
+
+            <h3>خامساً: إقناع العملاء وكسب ثقتهم</h3>
+            <p>يجب علينا أن نعرف كيفية طرق الحصول على تلك الثقة وتقويتها من خلال معرفة نقاط قوة العلاقات مع الشركات المتعاقدة معها سابقاً والعقود المبرمة الحالية وما هي نقاط الضعف والسلبيات التي يتضجر منها العميل.</p>
+
+            <h3>سادساً: أسعار السوق</h3>
+            <p>الأسعار المنتشرة بالسوق تتفاوت حسب نوع المنشأة وقوتها وإيراداتها المالية لذلك نجد أن أغلب المنشآت تبحث عن أقل العروض من شركات الحراسات الأمنية.</p>
+
+            <h3>سابعاً: التكاليف المالية</h3>
+            <p>نظراً لعدم وجود تراخيص متاحة من جهات الاختصاص بالفترة الحالية هنا يكون البحث عن الشركات المعروضة للبيع وهذا الأمر يسوقنا لعدة تساؤلات حول الشركة الأنسب لامتلاكها.</p>
+
+            <h3>ثامناً: تنوع الاختصاصات الميدانية</h3>
+            <p>هناك منشآت لا بد من استهدافها من خلال إيجاد اختصاصات ميدانية متنوعة:</p>
+            <ul>
+                <li>أمن الشواطئ</li>
+                <li>الأمن والسلامة</li>
+                <li>مراقب كاميرات</li>
+                <li>بودي جاردات</li>
+                <li>إدارة الحشود</li>
+                <li>الإسعافات الأولية</li>
+                <li>سائقي دراجات نارية</li>
+            </ul>
+
+            <h3>تاسعاً: المراقبة والمتابعة</h3>
+            <p>نظراً لما تعانيه هذه الشركات من بعض الأفراد وسوء السلوك الوظيفي وعدم الالتزام بالوقت والأداء الوظيفي أجد أنه لا بد من وجود تطبيق يراقب تواجد مراقبي الأمن بمواقعهم وعدم الانسحاب ومراقبة توقيتات الدوام.</p>
+
+            <h3>عاشراً: المؤهلات</h3>
+            <p>بما أن الشركات الخدمية تُعرف بامتيازاتها وجودتها من خلال ما تقدمه من خدمات للمنشآت، ولكنها للأسف تفتقر إلى هذه الخدمات بطرق متقدمة ومتطورة وعلى رأسها الكادر الذي يعمل ويقدم هذه الخدمة.</p>
+        </section>
+
+        <section id="structure" class="section structure-section">
+            <h2>الهيكلة التنظيمية المقترحة</h2>
+
+            <div class="org-chart">
+                <div class="position">
+                    <div class="position-title">المدير العام (1)</div>
+                    <p>المسؤول المباشر أمام رئيس مجلس الإدارة أو الرؤساء التنفيذيين عن سير العمل للمنظومة التي تحت إدارته وما يقدمه من تقارير ربعية وفق الاستراتيجية المنهجة.</p>
+                </div>
+
+                <h4>الإدارات التابعة للمدير العام:</h4>
+
+                <div class="position">
+                    <div class="position-title">أ- الموارد البشرية</div>
+                    <p>العامل الأساسي الذي يحافظ على بيئة العمل وصحتها والذي يتم من خلاله تنمية الشركة من الإشراف المباشر على الموظfين بالشقين الإداري والميداني وتلبية كل احتياجات سير العمل وفق الأنظمة واللوائح.</p>
+                </div>
+
+                <div class="position">
+                    <div class="position-title">ب- مدير العمليات</div>
+                    <p>إدارة العمليات هي العين المشرفة والمراقبة على الأداء الميداني وسير العمل في المواقع والمسؤولة المسؤولية التامة على ضمان تنفيذ المهام والواجبات اليومية للموظفين الميدانيين.</p>
+                    
+                    <h5>الأقسام التابعة لمدير العمليات:</h5>
+                    <ul>
+                        <li><strong>مدير الأمن:</strong> الأمن والسلامة من أولوياته وأهدافه</li>
+                        <li><strong>مأمور العمليات:</strong> العنصر الفعال والأساسي على أرض الميدان</li>
+                        <li><strong>مشرف الميدان:</strong> المسؤول الميداني الأول عن حالة سير العمل الميداني</li>
+                        <li><strong>مشرفو المواقع:</strong> يقوم بتوزيع المهام على مشرفي الورديات</li>
+                        <li><strong>مشرفو الورديات:</strong> المسؤول عن ورديته وعن أفراده</li>
+                        <li><strong>الأفراد (مراقبو الأمن):</strong> ينفذون المهام ويحافظون على الأمن والسلامة</li>
+                    </ul>
+                </div>
+
+                <div class="position">
+                    <div class="position-title">ج- إدارة التسويق</div>
+                    <p>تضع الاستراتيجيات لاستهداف المنشآت وتقييم سعر السوق والتنافس من خلال خطط متعددة ومحترفة لكسب ثقة العميل وإقناعه من خلال ما ستقدمه الشركة لمنشأته من خدمات أمنية باحترافية عالية.</p>
+                </div>
+
+                <div class="position">
+                    <div class="position-title">د- الإدارة المالية</div>
+                    <p>المسؤولة عن تقييم التكاليف المالية وتحديد توقيت زمني محدد لا يتجاوزه بصرف المستحقات المالية للموظفين وبدون أي تأخير على أن لا يتجاوز عن يوم (1) من كل شهر ميلادي.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="other-recommendations" class="section solution-section">
+            <h2>توصيات إضافية</h2>
+
+            <h3>الحادي عشر: العمل المرن</h3>
+            <p>تكمن فلسفة العقل الجمعي ما بين بعض المنشآت وبعض شركات الحراسات الأمنية وكذلك بعض الأفراد على ساعات العمل الطويلة التي تمتد إلى 12 ساعة متواصلة برواتب زهيدة جداً. لذلك لا بد من مرونة في ساعات العمل حسب ما نصت عليه الأنظمة واللوائح.</p>
+
+            <h3>الثاني عشر: الفئة العمرية</h3>
+            <p>هناك فئة عمرية تجاوزت الستين من العمر تعمل في مواقع حساسة تتصف بالجهد والحركة وهذا الأمر يعكس سلباً على الشركة. لكن هناك حلول من خلال بعض المواقع التي تكون في منأى عن هذه المواقع.</p>
+
+            <h3>الثالث عشر: سجل السوابق (النفاذ الوطني الموحد)</h3>
+            <p>لا بد من وجود سجل صحيفة جنائية من واقع النفاذ الوطني الموحد للمتقدم الذي يرغب بالانتساب للشركة لتتلافى الشركة ما لا يحمد عقباه مستقبلاً.</p>
+
+            <h3>الرابع عشر: الانتشار حول المملكة</h3>
+            <p>هناك عملية انتشار حول مناطق ومحافظات المملكة العربية السعودية من خلال عملية الإدارات والتشغيل بإحدى أمرين:</p>
+            <ol>
+                <li>من خلال فتح مكاتب تقوم الشركة بفتحها بمناطق المملكة ومحافظاتها</li>
+                <li>عن طريق طرف ثالث مستثمر دون أي أعباء مالية تكون على الشركة</li>
+            </ol>
+
+            <h3>الخامس عشر: استهداف المنشآت الحكومية الوزارية</h3>
+            <p>ستكون الباب لهذه المنشآت من خلال ما يتم عرضه لتلك الآلية على تلك المنشآت كالمستشفيات، وكذلك بعض الوزارات التي ترتبط بشركات الحراسات الأمنية مثل المدارس وبعض الوزارات المدنية.</p>
+        </section>
+
+        <section id="conclusion" class="section conclusion-section">
+            <h2>الخاتمة</h2>
+            
+            <p>من خلال ما تم طرحه بعاليه ومن التجربة المباشرة بشركات الحراسات الأمنية وما شاهدته من أمور سلبية حاولت أن تكون هذه الدراسة مختصرة وجاهزة للتنفيذ على أرض الواقع من خلال تطبيق ما تم طرحه من حلول بعاليه تجعل شركات الحراسات الأمنية في أبهى صورها.</p>
+
+            <div class="highlight">
+                <h3>النتائج المتوقعة من تطبيق هذه التوصيات:</h3>
+                <ul>
+                    <li>تحسين بيئة العمل وزيادة رضا الموظفين</li>
+                    <li>رفع مستوى الخدمات المقدمة للعملاء</li>
+                    <li>تقليل معدل دوران الموظفين</li>
+                    <li>زيادة الثقة في القطاع ككل</li>
+                    <li>تحقيق استدامة مالية للشركات</li>
+                </ul>
+            </div>
+
+            <p>وفي النهاية أسأل الله التوفيق والإخلاص بالعمل والله من وراء القصد، والسلام عليكم ورحمة الله وبركاته.</p>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2024 - دراسة جدوى للحراسات الأمنية</p>
+            <p>بحث وإعداد: يحيى بن صالح موسى العسيري</p>
+            <p>تقديم: RSG Assam</p>
+            <div style="margin-top: 15px; opacity: 0.7;">
+                <img src="https://i.imgur.com/l8OCGtz.jpg" alt="شعار الحراسات الأمنية" style="height: 30px; width: auto;">
+            </div>
+        </footer>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Back to top functionality
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
